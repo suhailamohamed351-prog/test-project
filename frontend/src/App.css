@@ -172,6 +172,14 @@ img { display: block; max-width: 100%; }
 .status-pill { display: inline-flex; padding: 6px 9px; border: 1px solid rgba(214,173,154,.3); color: var(--accent-bright); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
 .empty-state { padding: 44px 24px; border: 1px dashed rgba(255,255,255,.15); color: var(--muted); text-align: center; }
 .empty-state svg { margin: 0 auto 12px; color: var(--accent); }
+.dashboard-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.dashboard-heading .display-title { margin-bottom: 12px; }
+.dashboard-section { min-height: 70vh; padding-top: 150px; }
+.admin-actions { display: flex; align-items: center; gap: 10px; }
+.admin-actions select { min-height: 46px; padding: 0 36px 0 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--text); }
+.status-pill.status-confirmed { border-color: rgba(84, 171, 120, .35); color: #3d855c; background: rgba(84, 171, 120, .08); }
+.status-pill.status-cancelled { border-color: rgba(190, 85, 85, .35); color: #a64e4e; background: rgba(190, 85, 85, .08); }
+.status-pill.status-pending { border-color: rgba(201, 90, 130, .35); }
 
 @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 900px) {
@@ -220,6 +228,9 @@ img { display: block; max-width: 100%; }
   .footer-grid > :first-child { grid-column: 1 / -1; }
   .footer-bottom { flex-direction: column; }
   .booking-row { align-items: flex-start; flex-direction: column; }
+  .dashboard-heading { flex-direction: column; }
+  .admin-actions { width: 100%; align-items: stretch; flex-direction: column; }
+  .admin-actions select { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

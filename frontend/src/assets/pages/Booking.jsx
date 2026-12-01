@@ -3,6 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CalendarDays, CheckCircle2 } from 'lucide-react'
 import { services } from './serviceData'
 import makeupImage from './images/makeup.jpg'
+import { api } from '../../api'
 
 const STORAGE_KEY = 'luxe-appointments'
 const slots = ['09:00', '10:30', '12:00', '13:30', '15:00', '16:30', '18:00']
@@ -18,7 +19,7 @@ function Booking() {
     return today.toISOString().slice(0, 10)
   })
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     setError('')
     const form = new FormData(event.currentTarget)
@@ -41,18 +42,16 @@ function Booking() {
     }
 
     try {
+      await api('/bookings', {
+        method: 'POST',
+        body: JSON.stringify(appointment),
+      })
       const current = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
       localStorage.setItem(STORAGE_KEY, JSON.stringify([appointment, ...current]))
     } catch {
-      setError('We could not save this request in your browser. Please email hello@luxesalon.com to arrange your visit.')
+      setError('We could not send this request to the booking server. Please confirm that the backend is running.')
       return
     }
-
-    const subject = encodeURIComponent(`Appointment request: ${appointment.service}`)
-    const body = encodeURIComponent(
-      `Hello Luxe,\n\nI would like to request an appointment.\n\nName: ${appointment.name}\nEmail: ${appointment.email}\nPhone: ${appointment.phone}\nTreatment: ${appointment.service}\nDate: ${appointment.date}\nTime: ${appointment.time}\nNotes: ${appointment.notes || 'None'}\n\nPlease confirm availability.`
-    )
-    window.location.href = `mailto:hello@luxesalon.com?subject=${subject}&body=${body}`
     setSubmitted(true)
     event.currentTarget.reset()
   }
@@ -66,8 +65,8 @@ function Booking() {
             <div className="eyebrow" style={{ justifyContent: 'center' }}>Request prepared</div>
             <h1 className="section-title">One lovely moment, coming up.</h1>
             <p className="lead" style={{ margin: '16px auto 24px' }}>
-              Your email app should open with the appointment details. Send that email so our team
-              can confirm your preferred time. This preview keeps a copy on this device only.
+              Your appointment request has been sent to the booking system. Our team can now review
+              and confirm your preferred time.
             </p>
             <div className="hero-actions" style={{ justifyContent: 'center' }}>
               <Link className="button button-primary" to="/dashboard">View this device’s requests <ArrowRight size={15} /></Link>
@@ -124,7 +123,7 @@ function Booking() {
               <div className="form-field full"><label htmlFor="notes">Anything you’d like us to know? <span className="muted">(optional)</span></label><textarea id="notes" name="notes" placeholder="Tell us about your preferences..." /></div>
               <div className="form-field full">
                 <button className="button button-primary" type="submit">Prepare appointment request <ArrowRight size={15} /></button>
-                <p className="form-note">Your email app will open to send this request to our studio. A local copy is saved in this browser for your reference; it is not sent to a booking server.</p>
+                <p className="form-note">This request is sent to the booking system and also kept locally for quick reference.</p>
                 {error && <p className="form-message error" role="alert">{error}</p>}
               </div>
             </div>
